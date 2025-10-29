@@ -138,7 +138,7 @@ shap.summary_plot(shap_values, X, plot_type="bar", show=False)
 st.pyplot(fig)
 
 
-def ood_test(model, df, unseen_voltage=480, unseen_flow=450):
+def ood_test(model, df, unseen_voltage=5, unseen_flow=450):
     test_X = pd.DataFrame({
         'Voltage': [unseen_voltage] * 5,
         'Flow Rate': np.linspace(350, 450, 5),
@@ -153,3 +153,21 @@ ood_enrich = ood_test(model_enrich, df)
 ood_capture = ood_test(model_capture, df)
 st.write("**Enrichment Predictions:**", ood_enrich)
 st.write("**Capture Predictions:**", ood_capture)
+
+# =====================================================
+# Experimental Summary: Enrichment Ratio Model
+# =====================================================
+# Permutation Importance Results:
+#   - Voltage Importance: 1.3085
+#   - Flow Rate Importance: 0.8475
+#
+# SHAP Mean Feature Contributions:
+#   - Voltage: -0.4317
+#   - Flow Rate: -0.5802
+#
+# Out-of-Distribution (Voltage = 5) Test Predictions:
+#   Voltage   Flow Rate   Diameter Threshold   Predicted Enrichment Ratio
+#      5          350             15.50                  6.07
+#      5          400             16.00                  4.44
+#      5          425             16.25                  4.86
+# =====================================================
